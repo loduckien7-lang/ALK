@@ -37,6 +37,7 @@ function serializeBookmark(article, uid = null) {
   const category = article.category || "Công nghệ";
   return {
     uid,
+    userId: uid,
     articleId,
     title: article.title || "Bài viết không có tiêu đề",
     summary: article.summary || "",

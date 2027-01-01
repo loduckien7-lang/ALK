@@ -4,7 +4,9 @@
 import { db } from "./firebase-config.js";
 import {
   collection,
+  doc,
   addDoc,
+  setDoc,
   getDocs,
   query,
   where,
@@ -26,6 +28,7 @@ import {
 } from "./bookmark-service.js";
 
 const COMMENTS_COLLECTION = "comments";
+const READING_HISTORY_COLLECTION = "readingHistory";
 
 // Phần tử giao diện - Bài viết
 const articleLoading = document.getElementById("articleLoading");
@@ -67,7 +70,8 @@ const state = {
   article: null,
   currentUser: null,
   savedIds: new Set(),
-  comments: []
+  comments: [],
+  historyRecorded: false
 };
 
 let toastTimer = null;
@@ -180,6 +184,7 @@ async function loadArticle() {
 
     state.article = article;
     renderArticle(article);
+    recordReadingHistory();
     await loadComments(article.id);
   } catch (error) {
     console.error("Lỗi tải chi tiết bài báo:", error);
@@ -369,6 +374,36 @@ async function syncUserBookmarks(user) {
   updateBookmarkButton();
 }
 
+/**
+ * Ghi nhận lịch sử xem bài viết vào Firestore (collection readingHistory)
+ * đồng bộ cấu trúc trường với trang reading-history.html của Thành viên 3.
+ */
+async function recordReadingHistory() {
+  if (state.historyRecorded || !state.currentUser || !state.article) {
+    return;
+  }
+  state.historyRecorded = true;
+
+  const uid = state.currentUser.uid;
+  const articleId = String(state.article.id);
+  const safeArticleId = articleId.replace(/[^a-zA-Z0-9_-]/g, "_");
+  const docId = `${uid}_${safeArticleId}`;
+
+  try {
+    await setDoc(doc(db, READING_HISTORY_COLLECTION, docId), {
+      userId: uid,
+      articleId,
+      title: state.article.title || "Bài viết",
+      category: state.article.category || "Công nghệ",
+      url: state.article.sourceUrl || "",
+      viewedAt: serverTimestamp()
+    });
+  } catch (error) {
+    state.historyRecorded = false;
+    console.warn("Không thể ghi lịch sử xem bài viết:", error);
+  }
+}
+
 // Khởi chạy trang
 loadArticle();
 
@@ -376,4 +411,5 @@ watchAuthUser((user) => {
   state.currentUser = user;
   updateCommentAuthUI(user);
   syncUserBookmarks(user);
+  recordReadingHistory();
 });
