@@ -21,13 +21,11 @@
         </nav>
       </div>
     </header>
-
     <main class="container">
       <h2 id="formHeading" class="page-title">Đóng góp tin / link hay</h2>
       <p class="page-subtitle">
         Chia sẻ bài viết công nghệ mới hoặc chỉnh sửa tin đã đăng của bạn.
       </p>
-
       <section class="card" style="max-width: 720px">
         <form id="submitForm" novalidate>
           <div class="form-group">
@@ -39,7 +37,6 @@
               required
             />
           </div>
-
           <div class="form-group">
             <label for="newsCategory">Chuyên mục *</label>
             <select id="newsCategory" required>
@@ -52,7 +49,6 @@
               <option value="Phần cứng">Phần cứng</option>
             </select>
           </div>
-
           <div class="form-group">
             <label for="newsUrl">Link bài viết *</label>
             <input
@@ -62,7 +58,6 @@
               required
             />
           </div>
-
           <div class="form-group">
             <label for="newsImage">Link ảnh minh họa</label>
             <input
@@ -71,7 +66,6 @@
               placeholder="https://example.com/image.jpg (tùy chọn)"
             />
           </div>
-
           <div class="form-group">
             <label for="newsSummary">Tóm tắt nội dung *</label>
             <textarea
@@ -81,7 +75,6 @@
               required
             ></textarea>
           </div>
-
           <div class="btn-group">
             <button id="submitBtn" type="submit" class="btn btn-primary">
               Đăng tin mới
@@ -90,18 +83,15 @@
               >Hủy / Quay lại</a
             >
           </div>
-
           <p id="formStatus" class="status-msg" aria-live="polite"></p>
         </form>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="container">
         Bản tin công nghệ &amp; Tin tức tổng hợp · Thành viên 3
       </div>
     </footer>
-
     <script type="module" src="js/submit-news.js"></script>
   </body>
 </html>
