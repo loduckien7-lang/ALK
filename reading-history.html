@@ -94,35 +94,21 @@
       </nav>
     </header>
 
-    <main class="container py-4">
-      <h1 class="tv3-page-title">Lịch sử đọc &amp; Tin đã đóng góp</h1>
+    <main class="container py-4 flex-grow-1">
+      <h1 class="tv3-page-title">Lịch sử xem &amp; Quản lý tin</h1>
       <p class="tv3-page-subtitle">
-        Xem lại các bài bạn đã đọc và quản lý bài viết do bạn đóng góp.
+        Xem lại các bài đã đọc và chỉnh sửa/xóa tin do chính bạn đóng góp.
       </p>
 
       <section class="tv3-card">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h2 class="h5 mb-0">Lịch sử đọc gần đây</h2>
-          <button
-            type="button"
-            id="clearHistoryBtn"
-            class="tv3-btn tv3-btn-outline tv3-btn-sm"
-          >
-            Xóa lịch sử
-          </button>
-        </div>
-        <div id="historyList" class="tv3-history-list">
-          <p class="tv3-empty-text">Đang tải lịch sử đọc...</p>
-        </div>
-      </section>
-
-      <section class="tv3-card">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h2 class="h5 mb-0">Tin tức bạn đã đóng góp</h2>
+        <div class="tv3-btn-group justify-content-between mb-3">
+          <h2 class="mb-0">Tin tôi đã đóng góp</h2>
           <a href="submit-news.html" class="tv3-btn tv3-btn-primary tv3-btn-sm"
             >+ Đóng góp tin mới</a
           >
         </div>
+
+        <p id="articlesStatus" class="tv3-empty-text">Đang tải dữ liệu...</p>
         <div class="tv3-table-wrap">
           <table class="tv3-table">
             <thead>
@@ -130,16 +116,18 @@
                 <th>Tiêu đề</th>
                 <th>Chuyên mục</th>
                 <th>Ngày đăng</th>
-                <th>Thao tác</th>
+                <th>Hành động</th>
               </tr>
             </thead>
-            <tbody id="myArticlesList">
-              <tr>
-                <td colspan="4" class="tv3-empty-text">Đang tải bài viết...</td>
-              </tr>
-            </tbody>
+            <tbody id="myArticlesBody"></tbody>
           </table>
         </div>
+      </section>
+
+      <section class="tv3-card">
+        <h2>Lịch sử bài đã đọc</h2>
+        <p id="historyStatus" class="tv3-empty-text">Đang tải lịch sử...</p>
+        <ul id="historyList" class="tv3-history-list"></ul>
       </section>
     </main>
 

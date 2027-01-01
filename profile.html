@@ -96,83 +96,82 @@
       </nav>
     </header>
 
-    <main class="container py-4">
+    <main class="container py-4 flex-grow-1">
       <h1 class="tv3-page-title">Hồ sơ cá nhân</h1>
       <p class="tv3-page-subtitle">
-        Quản lý thông tin tài khoản, tiểu sử và chủ đề quan tâm.
+        Quản lý thông tin tài khoản, thống kê và chủ đề công nghệ bạn quan tâm.
       </p>
 
-      <section class="tv3-card">
-        <div class="tv3-stats-grid">
-          <div class="tv3-stat-box">
-            <span class="tv3-stat-label">Bài đã lưu</span>
-            <span id="statBookmarks" class="tv3-stat-value">0</span>
-          </div>
-          <div class="tv3-stat-box">
-            <span class="tv3-stat-label">Lịch sử đọc</span>
-            <span id="statHistory" class="tv3-stat-value">0</span>
-          </div>
-          <div class="tv3-stat-box">
-            <span class="tv3-stat-label">Tin đã đóng góp</span>
-            <span id="statArticles" class="tv3-stat-value">0</span>
-          </div>
+      <div class="tv3-stats-grid">
+        <div class="tv3-stat-box">
+          <div class="tv3-stat-label">Bài viết đã lưu</div>
+          <div id="savedCount" class="tv3-stat-value">0</div>
         </div>
-      </section>
+        <div class="tv3-stat-box">
+          <div class="tv3-stat-label">Tin đã đóng góp</div>
+          <div id="submittedCount" class="tv3-stat-value">0</div>
+        </div>
+      </div>
 
       <section class="tv3-card">
-        <form id="profileForm">
-          <div class="tv3-form-group">
-            <label for="userEmail">Email</label>
-            <input id="userEmail" type="email" disabled />
-          </div>
+        <h2>Thông tin tài khoản</h2>
+        <p><strong>Email:</strong> <span id="userEmail">Đang tải...</span></p>
 
-          <div class="tv3-form-group">
-            <label for="userName">Tên hiển thị</label>
-            <input
-              id="userName"
-              type="text"
-              required
-              placeholder="Nhập tên hiển thị"
-            />
-          </div>
+        <div class="tv3-form-group mt-3">
+          <label for="displayName">Họ và tên hiển thị</label>
+          <input id="displayName" type="text" placeholder="Nhập họ và tên" />
+        </div>
 
-          <div class="tv3-form-group">
-            <label for="userBio">Giới thiệu bản thân</label>
-            <textarea
-              id="userBio"
-              rows="3"
-              placeholder="Viết vài dòng về bạn..."
-            ></textarea>
-          </div>
+        <div class="tv3-form-group">
+          <label for="userBio">Giới thiệu ngắn (Bio)</label>
+          <textarea
+            id="userBio"
+            rows="2"
+            placeholder="Giới thiệu đôi nét về bạn..."
+          ></textarea>
+        </div>
 
-          <div class="tv3-form-group">
-            <label>Chuyên mục yêu thích</label>
-            <div class="tv3-topics-grid">
-              <label class="tv3-topic-item"
-                ><input type="checkbox" name="topic" value="Công nghệ" /> Công
-                nghệ</label
-              >
-              <label class="tv3-topic-item"
-                ><input type="checkbox" name="topic" value="Khoa học" /> Khoa
-                học</label
-              >
-              <label class="tv3-topic-item"
-                ><input type="checkbox" name="topic" value="Kinh doanh" /> Kinh
-                doanh</label
-              >
-            </div>
-          </div>
+        <h2 class="mt-4">Chủ đề quan tâm</h2>
+        <div class="tv3-topics-grid" id="topicsContainer">
+          <label class="tv3-topic-item"
+            ><input type="checkbox" value="Công nghệ" /> Công nghệ</label
+          >
+          <label class="tv3-topic-item"
+            ><input type="checkbox" value="Khoa học" /> Khoa học</label
+          >
+          <label class="tv3-topic-item"
+            ><input type="checkbox" value="Kinh doanh" /> Kinh doanh</label
+          >
+          <label class="tv3-topic-item"
+            ><input type="checkbox" value="AI" /> AI</label
+          >
+          <label class="tv3-topic-item"
+            ><input type="checkbox" value="Lập trình" /> Lập trình</label
+          >
+          <label class="tv3-topic-item"
+            ><input type="checkbox" value="Phần cứng" /> Phần cứng</label
+          >
+        </div>
 
-          <div class="tv3-btn-group">
-            <button type="submit" class="tv3-btn tv3-btn-primary">
-              Lưu thay đổi
-            </button>
-            <button type="button" id="logoutBtn" class="tv3-btn tv3-btn-danger">
-              Đăng xuất
-            </button>
-          </div>
-          <p id="statusMsg" class="tv3-status-msg"></p>
-        </form>
+        <div class="tv3-btn-group">
+          <button
+            id="saveProfileBtn"
+            type="button"
+            class="tv3-btn tv3-btn-primary"
+          >
+            Lưu hồ sơ
+          </button>
+          <a href="reading-history.html" class="tv3-btn tv3-btn-outline"
+            >Lịch sử &amp; Quản lý tin</a
+          >
+          <a href="submit-news.html" class="tv3-btn tv3-btn-outline"
+            >Đóng góp tin mới</a
+          >
+          <button id="logoutBtn" type="button" class="tv3-btn tv3-btn-danger">
+            Đăng xuất
+          </button>
+        </div>
+        <p id="profileStatus" class="tv3-status-msg" aria-live="polite"></p>
       </section>
     </main>
 

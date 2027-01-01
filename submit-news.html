@@ -94,40 +94,44 @@
       </nav>
     </header>
 
-    <main class="container py-4">
-      <h1 id="formTitle" class="tv3-page-title">Đóng góp tin mới</h1>
+    <main class="container py-4 flex-grow-1">
+      <h1 id="formHeading" class="tv3-page-title">Đóng góp tin / link hay</h1>
       <p class="tv3-page-subtitle">
-        Chia sẻ bài viết công nghệ, khoa học hoặc kinh doanh đáng chú ý với cộng
-        đồng TechPulse.
+        Chia sẻ bài viết công nghệ mới hoặc chỉnh sửa tin đã đăng của bạn.
       </p>
 
-      <section class="tv3-card">
-        <form id="newsForm">
+      <section class="tv3-card" style="max-width: 720px">
+        <form id="submitForm" novalidate>
           <div class="tv3-form-group">
-            <label for="newsTitle">Tiêu đề bài viết</label>
+            <label for="newsTitle">Tiêu đề *</label>
             <input
               id="newsTitle"
               type="text"
-              required
               placeholder="Nhập tiêu đề bài viết"
+              required
             />
           </div>
 
           <div class="tv3-form-group">
-            <label for="newsCategory">Chuyên mục</label>
+            <label for="newsCategory">Chuyên mục *</label>
             <select id="newsCategory" required>
+              <option value="">-- Chọn chuyên mục --</option>
               <option value="Công nghệ">Công nghệ</option>
               <option value="Khoa học">Khoa học</option>
               <option value="Kinh doanh">Kinh doanh</option>
+              <option value="AI">AI</option>
+              <option value="Lập trình">Lập trình</option>
+              <option value="Phần cứng">Phần cứng</option>
             </select>
           </div>
 
           <div class="tv3-form-group">
-            <label for="newsUrl">Đường dẫn bài viết gốc (URL)</label>
+            <label for="newsUrl">Link bài viết *</label>
             <input
               id="newsUrl"
               type="url"
               placeholder="https://example.com/bai-viet"
+              required
             />
           </div>
 
@@ -136,33 +140,34 @@
             <input
               id="newsImage"
               type="url"
-              placeholder="https://example.com/anh.jpg"
+              placeholder="https://example.com/image.jpg (tùy chọn)"
             />
           </div>
 
           <div class="tv3-form-group">
-            <label for="newsSummary">Tóm tắt nội dung</label>
+            <label for="newsSummary">Tóm tắt nội dung *</label>
             <textarea
               id="newsSummary"
               rows="4"
+              placeholder="Tóm tắt ngắn gọn nội dung bài viết..."
               required
-              placeholder="Tóm tắt ngắn gọn nội dung chính..."
             ></textarea>
           </div>
 
           <div class="tv3-btn-group">
             <button
-              type="submit"
               id="submitBtn"
+              type="submit"
               class="tv3-btn tv3-btn-primary"
             >
-              Đăng bài
+              Đăng tin mới
             </button>
             <a href="reading-history.html" class="tv3-btn tv3-btn-outline"
-              >Quay lại</a
+              >Hủy / Quay lại</a
             >
           </div>
-          <p id="statusMsg" class="tv3-status-msg"></p>
+
+          <p id="formStatus" class="tv3-status-msg" aria-live="polite"></p>
         </form>
       </section>
     </main>
