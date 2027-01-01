@@ -1,0 +1,92 @@
+[
+  {
+    "id": "tech-001",
+    "title": "Trí tuệ nhân tạo tạo sinh bùng nổ trong quy trình phát triển phần mềm năm 2026",
+    "summary": "Các công cụ trợ lý lập trình AI thế hệ mới đang giúp đội ngũ kỹ sư rút ngắn tới 40% thời gian viết mã, kiểm thử tự động và rà soát lỗ hổng bảo mật ngay trong trình soạn thảo.",
+    "category": "Công nghệ",
+    "author": "Minh Quân",
+    "publishedAt": "2026-12-28T08:30:00Z",
+    "image": "https://placehold.co/800x450/0f172a/f8fafc?text=AI+Software+Development",
+    "sourceUrl": "https://example.com/news/tech-001"
+  },
+  {
+    "id": "tech-002",
+    "title": "Chuẩn kết nối Wi-Fi 7 chính thức phổ cập trên các dòng laptop và router tầm trung",
+    "summary": "Tốc độ truyền tải vượt trội cùng độ trễ cực thấp của Wi-Fi 7 hứa hẹn thay đổi trải nghiệm làm việc từ xa, phát trực tuyến 8K và điện toán đám mây tại gia đình.",
+    "category": "Công nghệ",
+    "author": "Hoàng Nam",
+    "publishedAt": "2026-12-27T14:15:00Z",
+    "image": "https://placehold.co/800x450/1e3a8a/f8fafc?text=Wi-Fi+7+Connectivity",
+    "sourceUrl": "https://example.com/news/tech-002"
+  },
+  {
+    "id": "tech-003",
+    "title": "Chip xử lý tiến trình 2nm mở ra kỷ nguyên mới cho thiết bị di động tiết kiệm điện",
+    "summary": "Thế hệ vi xử lý 2nm đầu tiên đạt bước nhảy vọt về hiệu năng trên mỗi watt, giúp smartphone và máy tính bảng chạy mô hình AI cục bộ mà không gây quá nhiệt.",
+    "category": "Công nghệ",
+    "author": "Thu Hà",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "image": "https://placehold.co/800x450/0369a1/f8fafc?text=2nm+Semiconductor+Chip",
+    "sourceUrl": "https://example.com/news/tech-003"
+  },
+  {
+    "id": "sci-001",
+    "title": "Kính viễn vọng không gian phát hiện dấu hiệu khí quyển giàu nước trên ngoại hành tinh mới",
+    "summary": "Nhóm thiên văn học quốc tế vừa công bố dữ liệu quang phổ cho thấy sự hiện diện rõ nét của hơi nước trên một ngoại hành tinh cách Trái Đất 120 năm ánh sáng.",
+    "category": "Khoa học",
+    "author": "Lan Anh",
+    "publishedAt": "2026-12-25T09:45:00Z",
+    "image": "https://placehold.co/800x450/312e81/f8fafc?text=Exoplanet+Discovery",
+    "sourceUrl": "https://example.com/news/sci-001"
+  },
+  {
+    "id": "sci-002",
+    "title": "Công nghệ pin thể rắn mới đạt mật độ năng lượng gấp đôi pin lithium-ion truyền thống",
+    "summary": "Các nhà nghiên cứu vật liệu đã phát triển lớp điện phân gốm ổn định giúp pin sạc đầy trong 10 phút và duy trì trên 90% dung lượng sau 2.000 chu kỳ sạc.",
+    "category": "Khoa học",
+    "author": "Quốc Bảo",
+    "publishedAt": "2026-12-24T16:20:00Z",
+    "image": "https://placehold.co/800x450/065f46/f8fafc?text=Solid+State+Battery",
+    "sourceUrl": "https://example.com/news/sci-002"
+  },
+  {
+    "id": "sci-003",
+    "title": "Bước tiến trong năng lượng nhiệt hạch: Duy trì plasma ổn định kỷ lục hơn 20 phút",
+    "summary": "Lò phản ứng thử nghiệm tokamak thế hệ mới vừa thiết lập cột mốc quan trọng về khả năng kiểm soát từ trường, tiến gần hơn tới nguồn điện sạch vô tận.",
+    "category": "Khoa học",
+    "author": "Đức Duy",
+    "publishedAt": "2026-12-23T11:10:00Z",
+    "image": "https://placehold.co/800x450/0f766e/f8fafc?text=Fusion+Energy+Milestone",
+    "sourceUrl": "https://example.com/news/sci-003"
+  },
+  {
+    "id": "biz-001",
+    "title": "Làn sóng đầu tư vào trung tâm dữ liệu xanh tại Đông Nam Á tăng mạnh trong quý IV",
+    "summary": "Nhiều tập đoàn công nghệ lớn cam kết rót hàng tỷ USD xây dựng hạ tầng đám mây sử dụng năng lượng tái tạo nhằm đáp ứng nhu cầu tính toán AI đang tăng vọt.",
+    "category": "Kinh doanh",
+    "author": "Ngọc Mai",
+    "publishedAt": "2026-12-22T07:50:00Z",
+    "image": "https://placehold.co/800x450/7c2d12/f8fafc?text=Green+Data+Centers",
+    "sourceUrl": "https://example.com/news/biz-001"
+  },
+  {
+    "id": "biz-002",
+    "title": "Startup công nghệ tài chính Việt Nam đẩy mạnh thanh toán xuyên biên giới bằng mã QR",
+    "summary": "Việc chuẩn hóa liên kết thanh toán số giữa các ngân hàng khu vực giúp doanh nghiệp vừa và nhỏ tiết kiệm đáng kể chi phí giao dịch quốc tế.",
+    "category": "Kinh doanh",
+    "author": "Hải Đăng",
+    "publishedAt": "2026-12-21T13:40:00Z",
+    "image": "https://placehold.co/800x450/9a3412/f8fafc?text=Fintech+QR+Payments",
+    "sourceUrl": "https://example.com/news/biz-002"
+  },
+  {
+    "id": "biz-003",
+    "title": "Thương mại điện tử ứng dụng tự động hóa kho vận giúp giảm 30% chi phí logistics",
+    "summary": "Hệ thống robot phân loại hàng hóa kết hợp dự báo nhu cầu theo thời gian thực đang trở thành lợi thế cạnh tranh cốt lõi của các sàn bán lẻ trực tuyến.",
+    "category": "Kinh doanh",
+    "author": "Phương Linh",
+    "publishedAt": "2026-12-20T15:05:00Z",
+    "image": "https://placehold.co/800x450/78350f/f8fafc?text=Smart+Logistics+Ecommerce",
+    "sourceUrl": "https://example.com/news/biz-003"
+  }
+]
