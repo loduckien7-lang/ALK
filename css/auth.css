@@ -224,6 +224,42 @@
   text-decoration: underline;
 }
 
+/* Hàng nhãn kèm nút liên kết phụ (ví dụ: Quên mật khẩu?) */
+.auth-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.auth-label-row .auth-label {
+  margin-bottom: 0;
+}
+
+.auth-link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--tp-accent);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--tp-transition);
+}
+
+.auth-link-btn:hover,
+.auth-link-btn:focus-visible {
+  color: var(--tp-accent-hover);
+  text-decoration: underline;
+}
+
+.auth-link-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
 /* Responsive trên Mobile (<= 480px) */
 @media (max-width: 480px) {
   .auth-section {
