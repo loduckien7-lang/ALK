@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chi tiết bài báo - Bản tin công nghệ &amp; Tin tức tổng hợp</title>
   <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/tv2-news.css">
 </head>
 <body>
   <header class="site-header">
@@ -17,19 +18,138 @@
         <a href="reading-history.html">Lịch sử đọc</a>
         <a href="submit-news.html">Đóng góp tin</a>
         <a href="profile.html">Hồ sơ</a>
+        <a href="login.html">Đăng nhập</a>
+        <a href="register.html">Đăng ký</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <h2>Chi tiết bài báo &amp; Bình luận</h2>
-    <p>Khung trang Chi tiết bài báo (Thành viên 2 phụ trách).</p>
+    <a href="category.html" class="back-link">&larr; Quay lại danh sách chuyên mục</a>
+
+    <!-- Trạng thái Đang tải bài viết -->
+    <section id="articleLoading" class="state-box" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h3>Đang tải nội dung bài báo...</h3>
+      <p>Hệ thống đang lấy dữ liệu chi tiết cho bài viết bạn chọn.</p>
+    </section>
+
+    <!-- Trạng thái Lỗi / Không tìm thấy bài viết -->
+    <section id="articleError" class="state-box state-box--error hidden" role="alert">
+      <h3>Không tìm thấy bài viết</h3>
+      <p id="articleErrorMessage">
+        Bài viết không tồn tại hoặc đường dẫn không hợp lệ.
+      </p>
+      <a href="category.html" class="btn btn-primary">Quay lại Chuyên mục</a>
+    </section>
+
+    <!-- Nội dung chi tiết bài viết -->
+    <article id="articleContent" class="article-detail hidden">
+      <div class="article-detail-meta">
+        <span id="articleCategory" class="category-badge"></span>
+        <span id="articleAuthor"></span>
+        <time id="articleDate"></time>
+        <span id="articleSource"></span>
+      </div>
+
+      <h2 id="articleTitle" class="article-detail-title"></h2>
+
+      <div class="article-detail-actions">
+        <button type="button" id="bookmarkToggleBtn" class="btn">
+          Lưu bài viết
+        </button>
+        <a
+          id="sourceLinkTop"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Đọc bài gốc &nearr;
+        </a>
+      </div>
+
+      <div class="article-hero-wrap">
+        <img id="articleImage" src="" alt="" loading="lazy">
+      </div>
+
+      <p id="articleSummary" class="article-lead"></p>
+      <div id="articleBody" class="article-body"></div>
+
+      <div id="articleSourceBox" class="article-source-box">
+        <span>Xem đầy đủ bài viết và tài nguyên đính kèm tại nguồn xuất bản gốc.</span>
+        <a
+          id="sourceLinkBottom"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+        >
+          Đọc bài gốc &nearr;
+        </a>
+      </div>
+    </article>
+
+    <!-- Khu vực bình luận -->
+    <section id="commentsSection" class="comments-section hidden" aria-label="Khu vực bình luận">
+      <div class="comments-header">
+        <h3>Bình luận (<span id="commentsCount">0</span>)</h3>
+      </div>
+
+      <!-- Thông báo yêu cầu đăng nhập khi là khách -->
+      <div id="commentLoginPrompt" class="comment-login-prompt">
+        <span>Vui lòng đăng nhập để chia sẻ bình luận về bài viết này.</span>
+        <div>
+          <a href="login.html" class="btn btn-primary">Đăng nhập</a>
+          <a href="register.html" class="btn">Đăng ký</a>
+        </div>
+      </div>
+
+      <!-- Biểu mẫu gửi bình luận cho người dùng đã đăng nhập -->
+      <form id="commentForm" class="comment-form hidden">
+        <p id="commentUserInfo" class="comment-user-info"></p>
+        <label for="commentInput" class="sr-only">Nội dung bình luận</label>
+        <textarea
+          id="commentInput"
+          class="comment-textarea"
+          placeholder="Nhập bình luận của bạn về bài viết..."
+          maxlength="1000"
+          required
+        ></textarea>
+        <div class="comment-form-footer">
+          <span id="commentFeedback" class="sync-status" aria-live="polite"></span>
+          <button type="submit" id="commentSubmitBtn" class="btn btn-primary">
+            Gửi bình luận
+          </button>
+        </div>
+      </form>
+
+      <!-- Trạng thái bình luận -->
+      <div id="commentsLoading" class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Đang tải bình luận...</p>
+      </div>
+
+      <div id="commentsError" class="status-banner status-banner--error hidden" role="alert">
+        Không thể tải danh sách bình luận. Vui lòng thử lại sau.
+      </div>
+
+      <p id="commentsEmpty" class="sync-status hidden">
+        Chưa có bình luận nào. Hãy là người đầu tiên nêu ý kiến!
+      </p>
+
+      <ul id="commentsList" class="comments-list hidden"></ul>
+    </section>
   </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <footer class="site-footer">
     <div class="container">
       <p>&copy; 2026 Nhóm 3 - Bản tin công nghệ &amp; Tin tức tổng hợp.</p>
     </div>
   </footer>
+
+  <script type="module" src="js/article-detail.js"></script>
 </body>
 </html>

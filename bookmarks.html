@@ -1,35 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bài viết đã lưu - Bản tin công nghệ &amp; Tin tức tổng hợp</title>
-  <link rel="stylesheet" href="css/global.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <h1>Bản tin công nghệ &amp; Tin tức tổng hợp</h1>
-      <nav aria-label="Điều hướng chính">
-        <a href="index.html">Trang chủ</a>
-        <a href="category.html">Chuyên mục</a>
-        <a href="bookmarks.html">Đã lưu</a>
-        <a href="reading-history.html">Lịch sử đọc</a>
-        <a href="submit-news.html">Đóng góp tin</a>
-        <a href="profile.html">Hồ sơ</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài viết đã lưu - Bản tin công nghệ &amp; Tin tức tổng hợp</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/tv2-news.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Bản tin công nghệ &amp; Tin tức tổng hợp</h1>
+        <nav aria-label="Điều hướng chính">
+          <a href="index.html">Trang chủ</a>
+          <a href="category.html">Chuyên mục</a>
+          <a href="bookmarks.html" aria-current="page">Đã lưu</a>
+          <a href="reading-history.html">Lịch sử đọc</a>
+          <a href="submit-news.html">Đóng góp tin</a>
+          <a href="profile.html">Hồ sơ</a>
+          <a href="login.html">Đăng nhập</a>
+          <a href="register.html">Đăng ký</a>
+        </nav>
+      </div>
+    </header>
 
-  <main class="container">
-    <h2>Bài viết đã lưu đọc sau</h2>
-    <p>Khung trang Bài viết đã lưu (Thành viên 2 phụ trách).</p>
-  </main>
+    <main class="container">
+      <section class="page-header">
+        <div>
+          <h2>Bài viết đã lưu đọc sau</h2>
+          <p class="page-subtitle">
+            Quản lý nhanh các bài báo bạn quan tâm, tự động đồng bộ theo tài
+            khoản.
+          </p>
+        </div>
+        <a href="category.html" class="btn">Khám phá thêm tin tức</a>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Nhóm 3 - Bản tin công nghệ &amp; Tin tức tổng hợp.</p>
-    </div>
-  </footer>
-</body>
+      <section class="bookmarks-summary" aria-label="Thống kê bài viết đã lưu">
+        <div class="bookmarks-stats">
+          <span class="count-pill">
+            Tổng số bài đã lưu: <strong id="totalBookmarks">0</strong>
+          </span>
+          <span id="syncModeText" class="sync-status"
+            >Đang kiểm tra trạng thái đăng nhập...</span
+          >
+        </div>
+
+        <button
+          type="button"
+          id="clearAllBtn"
+          class="btn btn-danger-outline hidden"
+        >
+          Xóa tất cả
+        </button>
+      </section>
+
+      <!-- Trạng thái Loading -->
+      <section id="bookmarksLoading" class="state-box" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3>Đang tải danh sách bài viết đã lưu...</h3>
+        <p>Hệ thống đang đồng bộ dữ liệu bài viết của bạn.</p>
+      </section>
+
+      <!-- Trạng thái Error -->
+      <section
+        id="bookmarksError"
+        class="state-box state-box--error hidden"
+        role="alert"
+      >
+        <h3>Không thể tải bài viết đã lưu</h3>
+        <p id="bookmarksErrorMsg">Đã xảy ra lỗi khi đồng bộ dữ liệu.</p>
+        <button type="button" id="retryBookmarksBtn" class="btn btn-primary">
+          Thử lại
+        </button>
+      </section>
+
+      <!-- Trạng thái Empty -->
+      <section id="bookmarksEmpty" class="state-box hidden" aria-live="polite">
+        <h3>Chưa có bài viết nào được lưu</h3>
+        <p>
+          Bạn có thể nhấn nút "Lưu bài" trên trang Chuyên mục hoặc trang Chi
+          tiết bài báo để đọc lại sau.
+        </p>
+        <a href="category.html" class="btn btn-primary"
+          >Đi tới trang Chuyên mục</a
+        >
+      </section>
+
+      <!-- Danh sách bài viết đã lưu -->
+      <section
+        id="bookmarksGrid"
+        class="news-grid hidden"
+        aria-label="Danh sách bài viết đã lưu"
+      ></section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Nhóm 3 - Bản tin công nghệ &amp; Tin tức tổng hợp.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/bookmarks.js"></script>
+  </body>
 </html>
