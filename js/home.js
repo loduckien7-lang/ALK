@@ -5,7 +5,31 @@
 
 const FALLBACK_NEWS_URL = "./data/fallback-news.json";
 const DEFAULT_CATEGORY = "Tất cả";
-const FALLBACK_IMAGE = "https://placehold.co/800x450/0f172a/f8fafc?text=TechPulse+News";
+
+// Ảnh công nghệ mặc định từ Unsplash khi bài báo thiếu ảnh hoặc lỗi tải ảnh ban đầu
+const DEFAULT_TECH_IMAGE =
+  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80";
+
+const CATEGORY_DEFAULT_IMAGES = {
+  "Công nghệ": DEFAULT_TECH_IMAGE,
+  "Khoa học":
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+  "Kinh doanh":
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+};
+
+// Ảnh SVG nội tuyến dự phòng cuối cùng khi mất mạng hoàn toàn để không bao giờ hiện ảnh vỡ
+const INLINE_FALLBACK_IMAGE =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">' +
+      '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a8a"/>' +
+      "</linearGradient></defs>" +
+      '<rect width="800" height="450" fill="url(#bg)"/>' +
+      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="30" font-weight="700">TechPulse News</text>' +
+      "</svg>"
+  );
 
 const state = {
   articles: [],
@@ -64,15 +88,51 @@ function getCategoryBadgeClass(category) {
 }
 
 /**
- * Kiểm tra URL ảnh hợp lệ trước khi gán vào thẻ img.
- * @param {string} url
+ * Trả về ảnh mặc định theo chuyên mục (Unsplash công nghệ/khoa học/kinh doanh).
+ * @param {string} category
  * @returns {string}
  */
-function getSafeImageUrl(url) {
-  if (typeof url === "string" && /^https?:\/\//i.test(url.trim())) {
+function getDefaultCategoryImage(category) {
+  return CATEGORY_DEFAULT_IMAGES[category] || DEFAULT_TECH_IMAGE;
+}
+
+/**
+ * Kiểm tra URL ảnh hợp lệ trước khi gán vào thẻ img (loại bỏ URL lỗi hoặc placeholder).
+ * @param {string} url
+ * @param {string} category
+ * @returns {string}
+ */
+function getSafeImageUrl(url, category) {
+  if (
+    typeof url === "string" &&
+    /^https?:\/\//i.test(url.trim()) &&
+    !url.includes("placehold.co")
+  ) {
     return url.trim();
   }
-  return FALLBACK_IMAGE;
+  return getDefaultCategoryImage(category);
+}
+
+/**
+ * Gắn cơ chế dự phòng 2 tầng (onerror) đảm bảo thẻ img không bao giờ hiển thị ảnh vỡ.
+ * @param {HTMLImageElement} imgEl
+ * @param {string} category
+ */
+function attachImageFallback(imgEl, category) {
+  const fallbackUrl = getDefaultCategoryImage(category);
+  imgEl.onerror = () => {
+    const step = Number(imgEl.dataset.fallbackStep || "0");
+    if (step === 0 && imgEl.src !== fallbackUrl) {
+      imgEl.dataset.fallbackStep = "1";
+      imgEl.src = fallbackUrl;
+    } else if (step < 2 && imgEl.src !== DEFAULT_TECH_IMAGE) {
+      imgEl.dataset.fallbackStep = "2";
+      imgEl.src = DEFAULT_TECH_IMAGE;
+    } else {
+      imgEl.onerror = null;
+      imgEl.src = INLINE_FALLBACK_IMAGE;
+    }
+  };
 }
 
 /**
@@ -143,11 +203,12 @@ function createArticleCard(article) {
   col.className = "col-12 col-md-6 col-lg-4";
 
   const detailUrl = `article-detail.html?id=${encodeURIComponent(article.id || "")}`;
+  const categoryName = article.category || "Tin tổng hợp";
 
   const card = document.createElement("article");
   card.className = "news-card";
 
-  // Ảnh đại diện bài viết
+  // Khung ảnh tỷ lệ 16:9 kèm nhãn chuyên mục ở góc trên bên trái
   const mediaLink = document.createElement("a");
   mediaLink.href = detailUrl;
   mediaLink.className = "news-card-media";
@@ -155,15 +216,17 @@ function createArticleCard(article) {
 
   const img = document.createElement("img");
   img.className = "news-card-img";
-  img.src = getSafeImageUrl(article.image);
+  img.src = getSafeImageUrl(article.image, categoryName);
   img.alt = article.title || "Ảnh minh họa bản tin công nghệ";
   img.loading = "lazy";
-  img.addEventListener("error", () => {
-    if (img.src !== FALLBACK_IMAGE) {
-      img.src = FALLBACK_IMAGE;
-    }
-  });
-  mediaLink.appendChild(img);
+  img.decoding = "async";
+  attachImageFallback(img, categoryName);
+
+  const badge = document.createElement("span");
+  badge.className = `${getCategoryBadgeClass(categoryName)} news-card-badge-corner`;
+  badge.textContent = categoryName;
+
+  mediaLink.append(img, badge);
 
   // Phần nội dung thẻ bài viết
   const body = document.createElement("div");
@@ -172,10 +235,6 @@ function createArticleCard(article) {
   const metaTop = document.createElement("div");
   metaTop.className = "news-card-meta-top";
 
-  const badge = document.createElement("span");
-  badge.className = getCategoryBadgeClass(article.category);
-  badge.textContent = article.category || "Tin tổng hợp";
-
   const timeEl = document.createElement("time");
   timeEl.className = "news-card-date";
   if (article.publishedAt) {
@@ -183,7 +242,7 @@ function createArticleCard(article) {
   }
   timeEl.textContent = formatPublishedDate(article.publishedAt);
 
-  metaTop.append(badge, timeEl);
+  metaTop.appendChild(timeEl);
 
   const titleEl = document.createElement("h3");
   titleEl.className = "news-card-title";
