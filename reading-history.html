@@ -1,35 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lịch sử đọc &amp; Quản lý tin - Bản tin công nghệ &amp; Tin tức tổng hợp</title>
-  <link rel="stylesheet" href="css/global.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <h1>Bản tin công nghệ &amp; Tin tức tổng hợp</h1>
-      <nav aria-label="Điều hướng chính">
-        <a href="index.html">Trang chủ</a>
-        <a href="category.html">Chuyên mục</a>
-        <a href="bookmarks.html">Đã lưu</a>
-        <a href="reading-history.html">Lịch sử đọc</a>
-        <a href="submit-news.html">Đóng góp tin</a>
-        <a href="profile.html">Hồ sơ</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch sử xem &amp; Quản lý tin · Bản tin công nghệ</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/pages-tv3.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Bản tin công nghệ</h1>
+        <nav aria-label="Điều hướng chính">
+          <a href="index.html">Trang chủ</a>
+          <a href="category.html">Chuyên mục</a>
+          <a href="bookmarks.html">Đã lưu</a>
+          <a href="profile.html">Hồ sơ</a>
+          <a href="reading-history.html">Lịch sử &amp; Quản lý tin</a>
+          <a href="submit-news.html">Đóng góp tin</a>
+        </nav>
+      </div>
+    </header>
 
-  <main class="container">
-    <h2>Lịch sử xem &amp; Quản lý tin</h2>
-    <p>Khung trang Lịch sử đọc và Quản lý tin (Thành viên 3 phụ trách).</p>
-  </main>
+    <main class="container">
+      <h2 class="page-title">Lịch sử xem &amp; Quản lý tin</h2>
+      <p class="page-subtitle">
+        Xem lại các bài đã đọc và chỉnh sửa/xóa tin do chính bạn đóng góp.
+      </p>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Nhóm 3 - Bản tin công nghệ &amp; Tin tức tổng hợp.</p>
-    </div>
-  </footer>
-</body>
+      <section class="card">
+        <div
+          class="btn-group"
+          style="justify-content: space-between; margin-bottom: 0.75rem"
+        >
+          <h2 style="margin-bottom: 0">Tin tôi đã đóng góp</h2>
+          <a href="submit-news.html" class="btn btn-primary btn-sm"
+            >+ Đóng góp tin mới</a
+          >
+        </div>
+
+        <p id="articlesStatus" class="empty-text">Đang tải dữ liệu...</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tiêu đề</th>
+                <th>Chuyên mục</th>
+                <th>Ngày đăng</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="myArticlesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Lịch sử bài đã đọc</h2>
+        <p id="historyStatus" class="empty-text">Đang tải lịch sử...</p>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        Bản tin công nghệ &amp; Tin tức tổng hợp · Thành viên 3
+      </div>
+    </footer>
+
+    <script type="module" src="js/reading-history.js"></script>
+  </body>
 </html>
