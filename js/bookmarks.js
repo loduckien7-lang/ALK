@@ -72,7 +72,7 @@ function createBookmarkCard(item) {
   const imageUrl = item.image || getCategoryFallbackImage(category);
   const hasValidSource = isValidSourceUrl(item.sourceUrl);
   const sourceBtnHtml = hasValidSource
-    ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn">Đọc bài gốc &nearr;</a>`
+    ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-tp-outline">Đọc bài gốc &nearr;</a>`
     : "";
 
   const card = document.createElement("article");
@@ -103,7 +103,7 @@ function createBookmarkCard(item) {
       <p class="news-card-author">Tác giả: ${escapeHtml(item.author || "Ban biên tập")}</p>
     </div>
     <div class="news-card-actions news-card-actions--wrap">
-      <a href="${detailUrl}" class="btn btn-primary">Xem chi tiết</a>
+      <a href="${detailUrl}" class="btn btn-tp-primary">Xem chi tiết</a>
       ${sourceBtnHtml}
       <button
         type="button"

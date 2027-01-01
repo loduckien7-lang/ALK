@@ -109,10 +109,10 @@ function createArticleCard(article) {
       <p class="news-card-author">Tác giả: ${escapeHtml(article.author)}</p>
     </div>
     <div class="news-card-actions">
-      <a href="${detailUrl}" class="btn btn-primary">Xem chi tiết</a>
+      <a href="${detailUrl}" class="btn btn-tp-primary">Xem chi tiết</a>
       <button
         type="button"
-        class="btn ${isSaved ? "btn-saved" : ""}"
+        class="btn btn-tp-outline ${isSaved ? "btn-saved" : ""}"
         data-action="toggle-bookmark"
         data-id="${escapeHtml(article.id)}"
         aria-pressed="${String(isSaved)}"
