@@ -13,7 +13,6 @@ import {
   getDocs,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const userEmailEl = document.querySelector("#userEmail");
 const displayNameEl = document.querySelector("#displayName");
 const savedCountEl = document.querySelector("#savedCount");
@@ -21,14 +20,11 @@ const submittedCountEl = document.querySelector("#submittedCount");
 const statusEl = document.querySelector("#profileStatus");
 const saveBtn = document.querySelector("#saveProfileBtn");
 const logoutBtn = document.querySelector("#logoutBtn");
-
 let currentUser = null;
-
 function setStatus(text, type = "") {
   statusEl.textContent = text;
   statusEl.className = `status-msg ${type}`.trim();
 }
-
 async function loadStats(uid) {
   try {
     const [bmSnap, artSnap] = await Promise.all([
@@ -41,7 +37,6 @@ async function loadStats(uid) {
     console.error("Lỗi thống kê:", err);
   }
 }
-
 async function loadProfile(user) {
   userEmailEl.textContent = user.email || "(Không có email)";
   try {
@@ -64,8 +59,6 @@ async function loadProfile(user) {
     setStatus("Không thể tải hồ sơ từ Firestore.", "error");
   }
 }
-
-// Route Guard
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = "login.html";
@@ -74,7 +67,6 @@ onAuthStateChanged(auth, async (user) => {
   currentUser = user;
   await Promise.all([loadProfile(user), loadStats(user.uid)]);
 });
-
 saveBtn.addEventListener("click", async () => {
   if (!currentUser) return;
   const name = displayNameEl.value.trim();
@@ -83,7 +75,6 @@ saveBtn.addEventListener("click", async () => {
       '#topicsContainer input[type="checkbox"]:checked',
     ),
   ).map((cb) => cb.value);
-
   setStatus("Đang lưu...");
   try {
     await setDoc(
@@ -102,7 +93,6 @@ saveBtn.addEventListener("click", async () => {
     setStatus("Lưu thất bại. Vui lòng kiểm tra Firestore Rules.", "error");
   }
 });
-
 logoutBtn.addEventListener("click", async () => {
   await signOut(auth);
   window.location.href = "login.html";
