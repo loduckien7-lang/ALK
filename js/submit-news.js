@@ -8,22 +8,28 @@ import {
   updateDoc,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const form = document.querySelector("#submitForm");
 const headingEl = document.querySelector("#formHeading");
 const submitBtn = document.querySelector("#submitBtn");
 const statusEl = document.querySelector("#formStatus");
+
 const titleInput = document.querySelector("#newsTitle");
 const categorySelect = document.querySelector("#newsCategory");
 const urlInput = document.querySelector("#newsUrl");
 const imageInput = document.querySelector("#newsImage");
 const summaryInput = document.querySelector("#newsSummary");
+
 const params = new URLSearchParams(window.location.search);
 const editId = params.get("id");
+
 let currentUser = null;
+
 function setStatus(text, type = "") {
   statusEl.textContent = text;
-  statusEl.className = `status-msg ${type}`.trim();
+  statusEl.className = `tv3-status-msg ${type}`.trim();
 }
+
 function isValidUrl(value) {
   try {
     const u = new URL(value);
@@ -32,10 +38,13 @@ function isValidUrl(value) {
     return false;
   }
 }
+
 async function loadEditData(user) {
   if (!editId) return;
+
   headingEl.textContent = "Chỉnh sửa tin đã đóng góp";
   submitBtn.textContent = "Cập nhật tin";
+
   try {
     const snap = await getDoc(doc(db, "articles", editId));
     if (!snap.exists()) {
@@ -59,22 +68,29 @@ async function loadEditData(user) {
     setStatus("Không thể tải dữ liệu bài viết.", "error");
   }
 }
+
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    window.location.href = "login.html";
+    const target = editId
+      ? `submit-news.html?id=${encodeURIComponent(editId)}`
+      : "submit-news.html";
+    window.location.href = `login.html?redirect=${encodeURIComponent(target)}`;
     return;
   }
   currentUser = user;
   await loadEditData(user);
 });
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!currentUser) return;
+
   const title = titleInput.value.trim();
   const category = categorySelect.value.trim();
   const url = urlInput.value.trim();
   const imageUrl = imageInput.value.trim();
   const summary = summaryInput.value.trim();
+
   if (title.length < 5)
     return setStatus("Tiêu đề phải có ít nhất 5 ký tự.", "error");
   if (!category) return setStatus("Vui lòng chọn chuyên mục.", "error");
@@ -87,8 +103,10 @@ form.addEventListener("submit", async (e) => {
     return setStatus("Link ảnh minh họa không hợp lệ.", "error");
   if (summary.length < 10)
     return setStatus("Tóm tắt phải có ít nhất 10 ký tự.", "error");
+
   submitBtn.disabled = true;
   setStatus("Đang lưu...");
+
   try {
     if (editId) {
       await updateDoc(doc(db, "articles", editId), {
