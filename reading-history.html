@@ -1,35 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lịch sử đọc &amp; Quản lý tin - Bản tin công nghệ &amp; Tin tức tổng hợp</title>
-  <link rel="stylesheet" href="css/global.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <h1>Bản tin công nghệ &amp; Tin tức tổng hợp</h1>
-      <nav aria-label="Điều hướng chính">
-        <a href="index.html">Trang chủ</a>
-        <a href="category.html">Chuyên mục</a>
-        <a href="bookmarks.html">Đã lưu</a>
-        <a href="reading-history.html">Lịch sử đọc</a>
-        <a href="submit-news.html">Đóng góp tin</a>
-        <a href="profile.html">Hồ sơ</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch sử đọc - TechPulse</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/pages-tv3.css" />
+  </head>
+  <body>
+    <header class="tp-header">
+      <nav
+        class="navbar navbar-expand-lg navbar-dark tp-navbar"
+        aria-label="Điều hướng chính"
+      >
+        <div class="container">
+          <a class="tp-brand" href="index.html">
+            <span class="tp-brand-icon" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </span>
+            <span>Tech<span class="tp-brand-accent">Pulse</span></span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Mở menu điều hướng"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+              <li class="nav-item">
+                <a class="nav-link tp-nav-link" href="index.html">Trang chủ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tp-nav-link" href="category.html"
+                  >Chuyên mục</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tp-nav-link" href="bookmarks.html">Đã lưu</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link tp-nav-link active"
+                  aria-current="page"
+                  href="reading-history.html"
+                  >Lịch sử đọc</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tp-nav-link" href="submit-news.html"
+                  >Đóng góp tin</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link tp-nav-link" href="profile.html">Hồ sơ</a>
+              </li>
+            </ul>
+
+            <div id="navbar-auth-area" class="tp-auth-area">
+              <a href="login.html" class="btn btn-tp-outline-light btn-sm"
+                >Đăng nhập</a
+              >
+              <a href="register.html" class="btn btn-tp-primary btn-sm"
+                >Đăng ký</a
+              >
+            </div>
+          </div>
+        </div>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <h2>Lịch sử xem &amp; Quản lý tin</h2>
-    <p>Khung trang Lịch sử đọc và Quản lý tin (Thành viên 3 phụ trách).</p>
-  </main>
+    <main class="container py-4 flex-grow-1">
+      <h1 class="tv3-page-title">Lịch sử xem &amp; Quản lý tin</h1>
+      <p class="tv3-page-subtitle">
+        Xem lại các bài đã đọc và chỉnh sửa/xóa tin do chính bạn đóng góp.
+      </p>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Nhóm 3 - Bản tin công nghệ &amp; Tin tức tổng hợp.</p>
-    </div>
-  </footer>
-</body>
+      <section class="tv3-card">
+        <div class="tv3-btn-group justify-content-between mb-3">
+          <h2 class="mb-0">Tin tôi đã đóng góp</h2>
+          <a href="submit-news.html" class="tv3-btn tv3-btn-primary tv3-btn-sm"
+            >+ Đóng góp tin mới</a
+          >
+        </div>
+
+        <p id="articlesStatus" class="tv3-empty-text">Đang tải dữ liệu...</p>
+        <div class="tv3-table-wrap">
+          <table class="tv3-table">
+            <thead>
+              <tr>
+                <th>Tiêu đề</th>
+                <th>Chuyên mục</th>
+                <th>Ngày đăng</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="myArticlesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tv3-card">
+        <h2>Lịch sử bài đã đọc</h2>
+        <p id="historyStatus" class="tv3-empty-text">Đang tải lịch sử...</p>
+        <ul id="historyList" class="tv3-history-list"></ul>
+      </section>
+    </main>
+
+    <footer class="tp-footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <a class="tp-brand mb-2" href="index.html">
+              <span class="tp-brand-icon" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </span>
+              <span>Tech<span class="tp-brand-accent">Pulse</span></span>
+            </a>
+            <p class="tp-footer-desc">
+              Bản tin Công nghệ &amp; Tin tức Tổng hợp — Bài tập lớn môn Lập
+              trình ứng dụng Web cơ bản (Nhóm 3).
+            </p>
+          </div>
+
+          <div class="col-6 col-md-3 col-lg-3">
+            <h3 class="tp-footer-heading">Khám phá</h3>
+            <ul class="tp-footer-links">
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="category.html">Chuyên mục &amp; Tìm kiếm</a></li>
+              <li><a href="submit-news.html">Đóng góp tin hay</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3 col-lg-4">
+            <h3 class="tp-footer-heading">Tài khoản</h3>
+            <ul class="tp-footer-links">
+              <li><a href="bookmarks.html">Bài viết đã lưu</a></li>
+              <li><a href="reading-history.html">Lịch sử đọc</a></li>
+              <li><a href="profile.html">Hồ sơ cá nhân</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="tp-footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2"
+        >
+          <span>&copy; 2026 TechPulse. Bản quyền thuộc Nhóm 3 - LTUDWCB.</span>
+          <span>HTML5 &bull; CSS3 &bull; Bootstrap 5 &bull; Firebase</span>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="js/navbar-auth.js"></script>
+    <script type="module" src="js/reading-history.js"></script>
+  </body>
 </html>
