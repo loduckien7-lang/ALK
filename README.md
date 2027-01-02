@@ -1,6 +1,6 @@
 # Bản tin công nghệ & Tin tức tổng hợp
 
-Bài tập lớn môn **Lập trình ứng dụng Web cơ bản** (Đề tài số 10 — Nhóm 3 sinh viên, 9 trang HTML).
+Bài tập lớn môn **Lập trình ứng dụng Web cơ bản** (Đề tài số 10 — Nhóm 13, 3 sinh viên, 9 trang HTML).
 
 ## Công nghệ sử dụng
 
