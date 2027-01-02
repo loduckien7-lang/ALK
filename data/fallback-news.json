@@ -6,7 +6,7 @@
     "category": "Công nghệ",
     "author": "Minh Quân",
     "publishedAt": "2026-12-28T08:30:00Z",
-    "image": "https://placehold.co/800x450/0f172a/f8fafc?text=AI+Software+Development",
+    "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/tech-001"
   },
   {
@@ -16,7 +16,7 @@
     "category": "Công nghệ",
     "author": "Hoàng Nam",
     "publishedAt": "2026-12-27T14:15:00Z",
-    "image": "https://placehold.co/800x450/1e3a8a/f8fafc?text=Wi-Fi+7+Connectivity",
+    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/tech-002"
   },
   {
@@ -26,7 +26,7 @@
     "category": "Công nghệ",
     "author": "Thu Hà",
     "publishedAt": "2026-12-26T10:00:00Z",
-    "image": "https://placehold.co/800x450/0369a1/f8fafc?text=2nm+Semiconductor+Chip",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/tech-003"
   },
   {
@@ -36,7 +36,7 @@
     "category": "Khoa học",
     "author": "Lan Anh",
     "publishedAt": "2026-12-25T09:45:00Z",
-    "image": "https://placehold.co/800x450/312e81/f8fafc?text=Exoplanet+Discovery",
+    "image": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/sci-001"
   },
   {
@@ -46,7 +46,7 @@
     "category": "Khoa học",
     "author": "Quốc Bảo",
     "publishedAt": "2026-12-24T16:20:00Z",
-    "image": "https://placehold.co/800x450/065f46/f8fafc?text=Solid+State+Battery",
+    "image": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/sci-002"
   },
   {
@@ -56,7 +56,7 @@
     "category": "Khoa học",
     "author": "Đức Duy",
     "publishedAt": "2026-12-23T11:10:00Z",
-    "image": "https://placehold.co/800x450/0f766e/f8fafc?text=Fusion+Energy+Milestone",
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/sci-003"
   },
   {
@@ -66,7 +66,7 @@
     "category": "Kinh doanh",
     "author": "Ngọc Mai",
     "publishedAt": "2026-12-22T07:50:00Z",
-    "image": "https://placehold.co/800x450/7c2d12/f8fafc?text=Green+Data+Centers",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/biz-001"
   },
   {
@@ -76,7 +76,7 @@
     "category": "Kinh doanh",
     "author": "Hải Đăng",
     "publishedAt": "2026-12-21T13:40:00Z",
-    "image": "https://placehold.co/800x450/9a3412/f8fafc?text=Fintech+QR+Payments",
+    "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/biz-002"
   },
   {
@@ -86,7 +86,7 @@
     "category": "Kinh doanh",
     "author": "Phương Linh",
     "publishedAt": "2026-12-20T15:05:00Z",
-    "image": "https://placehold.co/800x450/78350f/f8fafc?text=Smart+Logistics+Ecommerce",
+    "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
     "sourceUrl": "https://example.com/news/biz-003"
   }
 ]
