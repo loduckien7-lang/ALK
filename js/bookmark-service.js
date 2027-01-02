@@ -3,8 +3,7 @@
 
 import { auth, db } from "./firebase-config.js";
 import {
-  onAuthStateChanged,
-  signOut
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   collection,
@@ -96,74 +95,11 @@ function writeLocalBookmarks(list) {
 }
 
 /**
- * Đồng bộ khu vực tài khoản trên thanh điều hướng TechPulse (#navbar-auth-area).
- */
-function renderNavbarAuth(user) {
-  const container = document.getElementById("navbar-auth-area");
-  if (!container) return;
-
-  container.replaceChildren();
-
-  if (!user) {
-    const loginLink = document.createElement("a");
-    loginLink.href = "login.html";
-    loginLink.className = "btn btn-tp-outline-light btn-sm";
-    loginLink.textContent = "Đăng nhập";
-
-    const registerLink = document.createElement("a");
-    registerLink.href = "register.html";
-    registerLink.className = "btn btn-tp-primary btn-sm";
-    registerLink.textContent = "Đăng ký";
-
-    container.append(loginLink, registerLink);
-    return;
-  }
-
-  const displayLabel =
-    (user.displayName && user.displayName.trim()) || user.email || "Thành viên";
-
-  const userChip = document.createElement("a");
-  userChip.href = "profile.html";
-  userChip.className = "tp-user-chip";
-  userChip.title = displayLabel;
-
-  const avatar = document.createElement("span");
-  avatar.className = "tp-user-avatar";
-  avatar.setAttribute("aria-hidden", "true");
-  avatar.textContent = displayLabel.charAt(0).toUpperCase();
-
-  const labelSpan = document.createElement("span");
-  labelSpan.className = "tp-user-label";
-  labelSpan.textContent = displayLabel;
-
-  userChip.append(avatar, labelSpan);
-
-  const logoutBtn = document.createElement("button");
-  logoutBtn.type = "button";
-  logoutBtn.className = "btn btn-tp-outline-light btn-sm";
-  logoutBtn.textContent = "Đăng xuất";
-
-  logoutBtn.addEventListener("click", async () => {
-    logoutBtn.disabled = true;
-    logoutBtn.textContent = "Đang thoát...";
-    try {
-      await signOut(auth);
-      window.location.reload();
-    } catch {
-      logoutBtn.disabled = false;
-      logoutBtn.textContent = "Đăng xuất";
-    }
-  });
-
-  container.append(userChip, logoutBtn);
-}
-
-/**
- * Lắng nghe trạng thái đăng nhập hiện tại của người dùng.
+ * Lắng nghe trạng thái đăng nhập hiện tại của người dùng
+ * (UI tài khoản trên Navbar do js/navbar-auth.js đảm nhiệm dùng chung toàn dự án).
  */
 export function watchAuthUser(callback) {
   return onAuthStateChanged(auth, (user) => {
-    renderNavbarAuth(user);
     callback(user);
   });
 }

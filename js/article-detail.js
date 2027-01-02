@@ -121,7 +121,7 @@ function renderArticleBody(article) {
 }
 
 function renderArticle(article) {
-  document.title = `${article.title} - Bản tin công nghệ & Tin tức tổng hợp`;
+  document.title = `${article.title} - TechPulse`;
 
   articleCategory.textContent = article.category;
   articleAuthor.textContent = `Tác giả: ${article.author}`;
@@ -287,6 +287,11 @@ function updateCommentAuthUI(user) {
     commentLoginPrompt.classList.add("hidden");
     commentForm.classList.remove("hidden");
   } else {
+    const loginLink = commentLoginPrompt.querySelector('a[href^="login.html"]');
+    if (loginLink && state.articleId) {
+      const target = `article-detail.html?id=${encodeURIComponent(state.articleId)}`;
+      loginLink.href = `login.html?redirect=${encodeURIComponent(target)}`;
+    }
     commentForm.classList.add("hidden");
     commentLoginPrompt.classList.remove("hidden");
   }

@@ -2,9 +2,15 @@
 // Kết hợp dự phòng mượt về data/fallback-news.json, cố định đúng 12 bài viết
 // Phụ trách: Thành viên 2 (Lò Đức Kiên)
 
+import { auth, db } from "./firebase-config.js";
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const FALLBACK_NEWS_URL = "./data/fallback-news.json";
 const RSS2JSON_BASE = "https://api.rss2json.com/v1/api.json?rss_url=";
-const CACHE_KEY = "btl_tv2_news_cache_vi_v2";
+const CACHE_KEY = "btl_tv2_news_cache_vi_v3";
 const API_TIMEOUT_MS = 6000;
 
 const VIETNAMESE_FEEDS = [
@@ -78,7 +84,8 @@ const EXTRA_TECH_FALLBACK = [
     title: "Xu hướng bảo mật không tin cậy trong hạ tầng điện toán đám mây doanh nghiệp",
     summary:
       "Kiến trúc bảo mật xác thực liên tục giúp các tổ chức công nghệ ngăn chặn rò rỉ dữ liệu và đối phó hiệu quả hơn trước các chiến dịch tấn công tự động bằng trí tuệ nhân tạo.",
-    content: "",
+    content:
+      "Khi mô hình làm việc kết hợp và hạ tầng đa đám mây trở thành tiêu chuẩn vận hành, ranh giới mạng nội bộ truyền thống không còn đủ khả năng bảo vệ dữ liệu doanh nghiệp. Kiến trúc Zero Trust (bảo mật không tin cậy) đang được ưu tiên triển khai rộng rãi nhờ nguyên tắc xác thực mọi yêu cầu truy cập bất kể xuất phát từ bên trong hay bên ngoài hệ thống.\n\nThay vì cấp quyền một lần rồi duy trì kéo dài, nền tảng Zero Trust liên tục đánh giá ngữ cảnh thiết bị, vị trí địa lý, hành vi người dùng và mức độ nhạy cảm của tài nguyên theo thời gian thực. Cách tiếp cận phân đoạn vi mô (micro-segmentation) cũng giúp cô lập nhanh sự cố, ngăn mã độc lan rộng sang toàn bộ hệ thống máy chủ.\n\nNhiều doanh nghiệp công nghệ tại Việt Nam đã bắt đầu kết hợp xác thực đa yếu tố không mật khẩu (passkey) với hệ thống giám sát bất thường bằng AI để tăng tốc độ phản ứng sự cố, hướng tới tiêu chuẩn an toàn thông tin khắt khe hơn trong năm 2027.",
     category: "Công nghệ",
     author: "VnExpress Số hóa",
     publishedAt: "2026-12-29T09:15:00Z",
@@ -91,7 +98,8 @@ const EXTRA_TECH_FALLBACK = [
     title: "Điện thoại tích hợp trợ lý AI chạy trực tiếp trên thiết bị ngày càng phổ biến",
     summary:
       "Nhờ tối ưu hóa bộ xử lý thần kinh chuyên dụng, nhiều mẫu smartphone thế hệ mới có thể dịch thuật, tóm tắt văn bản và xử lý hình ảnh tức thì mà không cần gửi dữ liệu lên máy chủ.",
-    content: "",
+    content:
+      "Xu hướng AI cục bộ (on-device AI) đang lan rộng từ phân khúc điện thoại cao cấp xuống các dòng máy tầm trung nhờ những bước tiến về lượng tử hóa mô hình và bộ xử lý thần kinh (NPU) tiết kiệm điện. Người dùng giờ đây có thể sử dụng tính năng phiên dịch cuộc gọi, tóm tắt ghi chú và lọc nhiễu hình ảnh ngay cả khi không có kết nối Internet.\n\nƯu điểm lớn nhất của việc xử lý trực tiếp trên thiết bị nằm ở độ trễ cực thấp và quyền riêng tư cao hơn. Thông tin cá nhân như tin nhắn, lịch làm việc hay ảnh gia đình không cần tải lên máy chủ từ xa để phân tích, giảm đáng kể nguy cơ lộ lọt dữ liệu.\n\nCác hãng sản xuất smartphone dự báo phần lớn thiết bị ra mắt trong năm 2027 sẽ được tối ưu bộ nhớ RAM và NPU riêng cho các mô hình ngôn ngữ gọn nhẹ, biến điện thoại thành trợ lý cá nhân thực thụ hiểu rõ ngữ cảnh sử dụng hằng ngày.",
     category: "Công nghệ",
     author: "VnExpress Số hóa",
     publishedAt: "2026-12-28T16:40:00Z",
@@ -104,7 +112,8 @@ const EXTRA_TECH_FALLBACK = [
     title: "Robot hình người ứng dụng thị giác máy tính bước vào dây chuyền sản xuất thông minh",
     summary:
       "Sự kết hợp giữa mô hình ngôn ngữ đa phương thức và cảm biến chính xác cao đang giúp robot tự thích nghi với nhiều thao tác lắp ráp phức tạp trong nhà máy hiện đại.",
-    content: "",
+    content:
+      "Không còn chỉ xuất hiện trong phòng thí nghiệm, nhiều nguyên mẫu robot hình người thế hệ mới đã bắt đầu được đưa vào thử nghiệm thực tế tại các nhà máy sản xuất ô tô và linh kiện điện tử. Nhờ tích hợp thị giác máy tính độ phân giải cao kết hợp cảm biến lực ở đầu ngón tay, robot có thể phân loại, cầm nắm và lắp ghép nhiều chi tiết có kích thước khác nhau.\n\nKhác với cánh tay robot công nghiệp truyền thống vốn chỉ lặp lại một chuỗi thao tác cố định, thế hệ robot tích hợp mô hình AI đa phương thức có khả năng hiểu mệnh lệnh tự nhiên và tự điều chỉnh quỹ đạo khi vị trí vật thể thay đổi. Điều này giúp dây chuyền linh hoạt hơn khi chuyển đổi giữa các dòng sản phẩm.\n\nCác chuyên gia tự động hóa đánh giá chi phí linh kiện truyền động và pin hiệu suất cao đang giảm nhanh, mở đường cho việc ứng dụng rộng rãi robot hỗ trợ con người ở các công đoạn nặng nhọc và đòi hỏi độ chính xác lặp lại cao.",
     category: "Công nghệ",
     author: "VnExpress Số hóa",
     publishedAt: "2026-12-27T11:20:00Z",
@@ -545,6 +554,33 @@ export async function getArticleById(id) {
   const found = articles.find((article) => article.id === id);
   if (found) {
     return found;
+  }
+
+  // Kiểm tra trong danh sách bài đã lưu của người dùng đã đăng nhập trên Firestore (nếu bài RSS cũ đã trôi khỏi top)
+  try {
+    const currentUser = auth.currentUser;
+    if (currentUser) {
+      const safeId = String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
+      const snap = await getDoc(doc(db, "bookmarks", `${currentUser.uid}_${safeId}`));
+      if (snap.exists()) {
+        const bm = snap.data();
+        const category = bm.category || "Công nghệ";
+        return {
+          id: bm.articleId || String(id),
+          title: bm.title || "Bài viết đã lưu",
+          summary: bm.summary || "",
+          content: "",
+          category,
+          author: bm.author || "Ban biên tập",
+          publishedAt: bm.publishedAt || "",
+          image: resolveArticleImage(bm.articleId || id, bm.image, category),
+          sourceUrl: resolveSourceUrl(bm.articleId || id, bm.sourceUrl),
+          sourceName: "Bài viết đã lưu"
+        };
+      }
+    }
+  } catch {
+    // Bỏ qua nếu không thể đọc Firestore bookmarks
   }
 
   // Kiểm tra trong danh sách bài đã lưu cục bộ nếu người dùng mở lại bài đã lưu trước đó
