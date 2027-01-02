@@ -71,7 +71,10 @@ const state = {
   currentUser: null,
   savedIds: new Set(),
   comments: [],
-  historyRecorded: false
+  historyRecorded: false,
+  authResolved: false,
+  initialNotFound: false,
+  retriedAfterAuth: false
 };
 
 let toastTimer = null;
@@ -165,7 +168,14 @@ function showArticleError(message) {
   articleError.classList.remove("hidden");
 }
 
-async function loadArticle() {
+function showArticleLoading() {
+  articleError.classList.add("hidden");
+  articleContent.classList.add("hidden");
+  commentsSection.classList.add("hidden");
+  articleLoading.classList.remove("hidden");
+}
+
+async function loadArticle(authUser = state.currentUser) {
   if (!state.articleId) {
     showArticleError(
       "Thiếu mã bài viết trên đường dẫn. Vui lòng chọn một bài báo từ trang Chuyên mục."
@@ -174,14 +184,27 @@ async function loadArticle() {
   }
 
   try {
-    const article = await getArticleById(state.articleId);
+    let article = await getArticleById(state.articleId, authUser);
+
+    // Nếu không thấy bài ở lượt đầu nhưng user đã kịp xác thực xong, thử lại một lần với user
+    if (!article && state.currentUser && !state.retriedAfterAuth) {
+      state.retriedAfterAuth = true;
+      article = await getArticleById(state.articleId, state.currentUser);
+    }
+
     if (!article) {
+      // Nếu Firebase Auth chưa trả trạng thái đăng nhập, giữ loading đợi watchAuthUser thử lại
+      if (!state.authResolved) {
+        state.initialNotFound = true;
+        return;
+      }
       showArticleError(
         `Không tìm thấy bài viết có mã "${state.articleId}". Bài viết có thể đã bị gỡ hoặc thay đổi.`
       );
       return;
     }
 
+    state.initialNotFound = false;
     state.article = article;
     renderArticle(article);
     recordReadingHistory();
@@ -414,7 +437,23 @@ loadArticle();
 
 watchAuthUser((user) => {
   state.currentUser = user;
+  state.authResolved = true;
   updateCommentAuthUI(user);
   syncUserBookmarks(user);
+
+  // Thử tải lại bài một lần nữa sau khi Auth xác thực xong (hỗ trợ mở lại bài RSS cũ từ bookmarks/readingHistory)
+  if (!state.article && state.initialNotFound && !state.retriedAfterAuth) {
+    state.retriedAfterAuth = true;
+    if (user) {
+      showArticleLoading();
+      loadArticle(user);
+    } else {
+      showArticleError(
+        `Không tìm thấy bài viết có mã "${state.articleId}". Bài viết có thể đã bị gỡ hoặc thay đổi.`
+      );
+    }
+    return;
+  }
+
   recordReadingHistory();
 });

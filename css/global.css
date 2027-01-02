@@ -277,6 +277,20 @@ a:hover {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.tp-hero--compact {
+  padding: 2.5rem 0 2.25rem;
+}
+
+.tp-hero--compact .tp-hero-title {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  margin-bottom: 0.5rem;
+}
+
+.tp-hero--compact .tp-hero-subtitle {
+  font-size: 0.98rem;
+  max-width: 640px;
+}
+
 .tp-hero-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -764,6 +778,10 @@ a:hover {
 @media (max-width: 480px) {
   .tp-hero {
     padding: 2.25rem 0 2rem;
+  }
+
+  .tp-hero--compact {
+    padding: 2rem 0 1.75rem;
   }
 
   .tp-hero-subtitle {

@@ -94,11 +94,25 @@
       </nav>
     </header>
 
-    <main class="container py-4 flex-grow-1">
-      <h1 class="tv3-page-title">Lịch sử xem &amp; Quản lý tin</h1>
-      <p class="tv3-page-subtitle">
-        Xem lại các bài đã đọc và chỉnh sửa/xóa tin do chính bạn đóng góp.
-      </p>
+    <main>
+      <section class="tp-hero tp-hero--compact" aria-labelledby="history-heading">
+        <div class="container">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
+            <div>
+              <span class="tp-hero-eyebrow">Hoạt động &amp; Quản lý</span>
+              <h1 id="history-heading" class="tp-hero-title">Lịch sử xem &amp; Quản lý tin</h1>
+              <p class="tp-hero-subtitle mb-0">
+                Xem lại các bài đã đọc và chỉnh sửa/xóa tin do chính bạn đóng góp.
+              </p>
+            </div>
+            <a href="submit-news.html" class="btn btn-tp-outline-light flex-shrink-0">
+              + Đóng góp tin mới
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="container py-4">
 
       <section class="tv3-card">
         <div class="tv3-btn-group justify-content-between mb-3">
@@ -129,6 +143,7 @@
         <p id="historyStatus" class="tv3-empty-text">Đang tải lịch sử...</p>
         <ul id="historyList" class="tv3-history-list"></ul>
       </section>
+      </div>
     </main>
 
     <footer class="tp-footer">

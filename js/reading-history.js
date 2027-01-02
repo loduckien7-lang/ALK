@@ -23,6 +23,16 @@ function toMillis(ts) {
   return Number.isFinite(ms) ? ms : 0;
 }
 
+function isValidHttpUrl(value) {
+  if (!value || typeof value !== "string") return false;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 function formatDate(ts) {
   if (!ts) return "—";
   const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
@@ -55,7 +65,17 @@ async function loadMyArticles() {
       const tr = document.createElement("tr");
 
       const tdTitle = document.createElement("td");
-      tdTitle.textContent = data.title || "(Không có tiêu đề)";
+      const titleText = data.title || "(Không có tiêu đề)";
+      if (isValidHttpUrl(data.url)) {
+        const titleLink = document.createElement("a");
+        titleLink.href = data.url.trim();
+        titleLink.target = "_blank";
+        titleLink.rel = "noopener noreferrer";
+        titleLink.textContent = titleText;
+        tdTitle.append(titleLink);
+      } else {
+        tdTitle.textContent = titleText;
+      }
 
       const tdCat = document.createElement("td");
       const badge = document.createElement("span");

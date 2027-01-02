@@ -62,7 +62,7 @@ function updateSyncModeText(user) {
     syncModeText.textContent = `Đang đồng bộ theo tài khoản (${label})`;
   } else {
     syncModeText.innerHTML =
-      'Đang lưu tạm trên trình duyệt. <a href="login.html">Đăng nhập</a> để đồng bộ theo tài khoản.';
+      'Đang lưu tạm trên trình duyệt. <a href="login.html?redirect=bookmarks.html">Đăng nhập</a> để đồng bộ theo tài khoản.';
   }
 }
 

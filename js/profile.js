@@ -26,6 +26,25 @@ const logoutBtn = document.querySelector("#logoutBtn");
 
 let currentUser = null;
 
+function syncNavbarDisplayName(displayName) {
+  const cleanName = (displayName || "").trim();
+  if (!cleanName) return;
+
+  const labelEl = document.querySelector("#navbar-auth-area .tp-user-label");
+  const avatarEl = document.querySelector("#navbar-auth-area .tp-user-avatar");
+  const chipEl = document.querySelector("#navbar-auth-area .tp-user-chip");
+
+  if (labelEl) {
+    labelEl.textContent = cleanName;
+  }
+  if (avatarEl) {
+    avatarEl.textContent = cleanName.charAt(0).toUpperCase();
+  }
+  if (chipEl) {
+    chipEl.title = cleanName;
+  }
+}
+
 function setStatus(text, type = "") {
   statusEl.textContent = text;
   statusEl.className = `tv3-status-msg ${type}`.trim();
@@ -110,6 +129,7 @@ saveBtn.addEventListener("click", async () => {
         { merge: true },
       ),
     ]);
+    syncNavbarDisplayName(displayName);
     setStatus("Đã lưu hồ sơ và cập nhật tên hiển thị thành công!", "success");
   } catch (err) {
     console.error("Lỗi lưu hồ sơ:", err);
@@ -118,6 +138,13 @@ saveBtn.addEventListener("click", async () => {
 });
 
 logoutBtn.addEventListener("click", async () => {
-  await signOut(auth);
-  window.location.href = "login.html";
+  logoutBtn.disabled = true;
+  try {
+    await signOut(auth);
+    window.location.href = "login.html";
+  } catch (err) {
+    console.error("Lỗi đăng xuất:", err);
+    logoutBtn.disabled = false;
+    setStatus("Không thể đăng xuất lúc này. Vui lòng thử lại.", "error");
+  }
 });

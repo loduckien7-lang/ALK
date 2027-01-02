@@ -15,21 +15,6 @@
   display: none !important;
 }
 
-/* Biến thể Hero gọn cho trang Chuyên mục và Đã lưu */
-.tp-hero--compact {
-  padding: 2.5rem 0 2.25rem;
-}
-
-.tp-hero--compact .tp-hero-title {
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
-  margin-bottom: 0.5rem;
-}
-
-.tp-hero--compact .tp-hero-subtitle {
-  font-size: 0.98rem;
-  max-width: 640px;
-}
-
 /* Nút trạng thái riêng của TV2 */
 .btn-saved {
   background-color: var(--tp-accent-soft) !important;
@@ -597,10 +582,6 @@
 
 /* Responsive Mobile (<= 480px) */
 @media (max-width: 480px) {
-  .tp-hero--compact {
-    padding: 2rem 0 1.75rem;
-  }
-
   .news-toolbar {
     flex-direction: column;
     align-items: stretch;

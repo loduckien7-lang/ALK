@@ -96,11 +96,25 @@
       </nav>
     </header>
 
-    <main class="container py-4 flex-grow-1">
-      <h1 class="tv3-page-title">Hồ sơ cá nhân</h1>
-      <p class="tv3-page-subtitle">
-        Quản lý thông tin tài khoản, thống kê và chủ đề công nghệ bạn quan tâm.
-      </p>
+    <main>
+      <section class="tp-hero tp-hero--compact" aria-labelledby="profile-heading">
+        <div class="container">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
+            <div>
+              <span class="tp-hero-eyebrow">Không gian cá nhân</span>
+              <h1 id="profile-heading" class="tp-hero-title">Hồ sơ cá nhân</h1>
+              <p class="tp-hero-subtitle mb-0">
+                Quản lý thông tin tài khoản, thống kê và chủ đề công nghệ bạn quan tâm.
+              </p>
+            </div>
+            <a href="reading-history.html" class="btn btn-tp-outline-light flex-shrink-0">
+              Lịch sử &amp; Quản lý tin
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="container py-4">
 
       <div class="tv3-stats-grid">
         <div class="tv3-stat-box">
@@ -173,6 +187,7 @@
         </div>
         <p id="profileStatus" class="tv3-status-msg" aria-live="polite"></p>
       </section>
+      </div>
     </main>
 
     <footer class="tp-footer">

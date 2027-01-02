@@ -10,7 +10,7 @@ import {
 
 const FALLBACK_NEWS_URL = "./data/fallback-news.json";
 const RSS2JSON_BASE = "https://api.rss2json.com/v1/api.json?rss_url=";
-const CACHE_KEY = "btl_tv2_news_cache_vi_v3";
+const CACHE_KEY = "btl_tv2_news_cache_vi_v4";
 const API_TIMEOUT_MS = 6000;
 
 const VIETNAMESE_FEEDS = [
@@ -402,10 +402,9 @@ function takeUniqueArticles(candidates, limit) {
 }
 
 /**
- * Tải toàn bộ danh sách tin tức tiếng Việt luôn cố định đúng 12 bài:
- * - Công nghệ: 6 bài (3 bài fallback + 3 bài từ API VnExpress Số hóa hoặc 3 bài dự phòng bổ sung)
- * - Khoa học: 3 bài
- * - Kinh doanh: 3 bài
+ * Tải toàn bộ danh sách tin tức tiếng Việt kết hợp nguồn RSS VnExpress và dữ liệu dự phòng:
+ * - Mỗi chuyên mục (Công nghệ, Khoa học, Kinh doanh) gồm 3 bài mẫu đầy đủ nội dung
+ *   + tối đa 3 bài mới nhất tải trực tiếp từ RSS VnExpress tương ứng (tự bù dự phòng khi lỗi mạng).
  * @param {boolean} [forceRefresh=false]
  * @returns {Promise<Array>}
  */
@@ -429,14 +428,14 @@ export async function fetchAllNews(forceRefresh = false) {
     console.warn("Không thể tải tin trực tuyến, chuyển sang dữ liệu dự phòng:", error);
   }
 
+  const totalApi =
+    apiByCategory["Công nghệ"].length +
+    apiByCategory["Khoa học"].length +
+    apiByCategory["Kinh doanh"].length;
+
   try {
     fallbackArticles = await loadFallbackNews();
   } catch (fallbackError) {
-    const totalApi =
-      apiByCategory["Công nghệ"].length +
-      apiByCategory["Khoa học"].length +
-      apiByCategory["Kinh doanh"].length;
-
     if (totalApi === 0) {
       throw new Error(
         "Không thể tải tin tức từ cả nguồn trực tuyến lẫn dữ liệu dự phòng. Vui lòng thử lại."
@@ -449,33 +448,35 @@ export async function fetchAllNews(forceRefresh = false) {
   const fallbackSci = fallbackArticles.filter((a) => a.category === "Khoa học");
   const fallbackBiz = fallbackArticles.filter((a) => a.category === "Kinh doanh");
 
-  // Đúng 6 bài Công nghệ: 3 bài fallback + 3 bài từ API VnExpress Số hóa (hoặc dự phòng bổ sung)
-  const techExtra = takeUniqueArticles(
+  // Công nghệ: 3 bài mẫu + tối đa 3 bài RSS (bù EXTRA_TECH_FALLBACK nếu RSS lỗi)
+  const techRss = takeUniqueArticles(
     [...apiByCategory["Công nghệ"], ...EXTRA_TECH_FALLBACK],
     3
   );
   const techArticles = takeUniqueArticles(
-    [...fallbackTech.slice(0, 3), ...techExtra, ...EXTRA_TECH_FALLBACK],
+    [...fallbackTech.slice(0, 3), ...techRss, ...EXTRA_TECH_FALLBACK],
     6
   );
 
-  // Đúng 3 bài Khoa học
+  // Khoa học: 3 bài mẫu + tối đa 3 bài mới từ RSS VnExpress Khoa học
+  const sciRss = takeUniqueArticles(apiByCategory["Khoa học"], 3);
   const sciArticles = takeUniqueArticles(
-    [...fallbackSci, ...apiByCategory["Khoa học"]],
-    3
+    [...fallbackSci.slice(0, 3), ...sciRss],
+    6
   );
 
-  // Đúng 3 bài Kinh doanh
+  // Kinh doanh: 3 bài mẫu + tối đa 3 bài mới từ RSS VnExpress Kinh doanh
+  const bizRss = takeUniqueArticles(apiByCategory["Kinh doanh"], 3);
   const bizArticles = takeUniqueArticles(
-    [...fallbackBiz, ...apiByCategory["Kinh doanh"]],
-    3
+    [...fallbackBiz.slice(0, 3), ...bizRss],
+    6
   );
 
   const merged = [...techArticles, ...sciArticles, ...bizArticles];
 
   lastMeta = {
-    source: apiByCategory["Công nghệ"].length > 0 ? "hybrid" : "fallback",
-    usedFallbackOnly: apiByCategory["Công nghệ"].length === 0,
+    source: totalApi > 0 ? "hybrid" : "fallback",
+    usedFallbackOnly: totalApi === 0,
     apiError: apiError ? apiError.message : null
   };
 
@@ -538,8 +539,13 @@ export function sortArticles(articles, sort = "newest") {
 
 /**
  * Lấy chi tiết một bài viết theo mã bài (id).
+ * Khi không tìm thấy trong cache/RSS hiện tại, tự động tra cứu thêm trong Firestore
+ * (`bookmarks` và `readingHistory`) theo `user` đang đăng nhập và bộ nhớ tạm khách.
+ * @param {string} id
+ * @param {Object|null} [user=auth.currentUser]
+ * @returns {Promise<Object|null>}
  */
-export async function getArticleById(id) {
+export async function getArticleById(id, user = auth.currentUser) {
   if (!id) return null;
 
   const cached = memoryCache || readSessionCache();
@@ -556,14 +562,16 @@ export async function getArticleById(id) {
     return found;
   }
 
-  // Kiểm tra trong danh sách bài đã lưu của người dùng đã đăng nhập trên Firestore (nếu bài RSS cũ đã trôi khỏi top)
-  try {
-    const currentUser = auth.currentUser;
-    if (currentUser) {
-      const safeId = String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
-      const snap = await getDoc(doc(db, "bookmarks", `${currentUser.uid}_${safeId}`));
-      if (snap.exists()) {
-        const bm = snap.data();
+  // Tra cứu dự phòng từ Firestore (bookmarks rồi readingHistory) cho người dùng đã đăng nhập
+  const activeUser = user || auth.currentUser;
+  if (activeUser && activeUser.uid) {
+    const safeId = String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
+    const docId = `${activeUser.uid}_${safeId}`;
+
+    try {
+      const bmSnap = await getDoc(doc(db, "bookmarks", docId));
+      if (bmSnap.exists()) {
+        const bm = bmSnap.data();
         const category = bm.category || "Công nghệ";
         return {
           id: bm.articleId || String(id),
@@ -578,9 +586,37 @@ export async function getArticleById(id) {
           sourceName: "Bài viết đã lưu"
         };
       }
+    } catch {
+      // Bỏ qua nếu không thể đọc Firestore bookmarks
     }
-  } catch {
-    // Bỏ qua nếu không thể đọc Firestore bookmarks
+
+    try {
+      const historySnap = await getDoc(doc(db, "readingHistory", docId));
+      if (historySnap.exists()) {
+        const rh = historySnap.data();
+        const category = rh.category || "Công nghệ";
+        const viewedIso =
+          rh.viewedAt && typeof rh.viewedAt.toDate === "function"
+            ? rh.viewedAt.toDate().toISOString()
+            : "";
+        return {
+          id: rh.articleId || String(id),
+          title: rh.title || "Bài viết đã đọc",
+          summary:
+            rh.summary ||
+            "Bài viết được khôi phục từ lịch sử đọc của bạn. Nhấn Đọc bài gốc để xem toàn văn tại trang nguồn.",
+          content: "",
+          category,
+          author: rh.author || "Ban biên tập",
+          publishedAt: rh.publishedAt || viewedIso,
+          image: resolveArticleImage(rh.articleId || id, rh.image, category),
+          sourceUrl: resolveSourceUrl(rh.articleId || id, rh.url || rh.sourceUrl),
+          sourceName: "Lịch sử đọc"
+        };
+      }
+    } catch {
+      // Bỏ qua nếu không thể đọc Firestore readingHistory
+    }
   }
 
   // Kiểm tra trong danh sách bài đã lưu cục bộ nếu người dùng mở lại bài đã lưu trước đó

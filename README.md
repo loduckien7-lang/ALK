@@ -4,10 +4,24 @@ Bài tập lớn môn **Lập trình ứng dụng Web cơ bản** (Đề tài s�
 
 ## Công nghệ sử dụng
 
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+ Modules)
-- **Dữ liệu tin tức:** Public News API kết hợp dữ liệu dự phòng `data/fallback-news.json`
+- **Frontend:** HTML5, CSS3, Bootstrap 5.3.3, JavaScript (ES6+ Modules)
+- **Dữ liệu tin tức:** Public News API (VnExpress RSS qua rss2json) kết hợp dữ liệu dự phòng `data/fallback-news.json`
 - **Backend / Lưu trữ:** Firebase Authentication & Cloud Firestore
 - **Triển khai:** GitHub Pages (toàn bộ 9 file `.html` đặt tại thư mục gốc)
+
+## Demo trực tuyến (GitHub Pages)
+
+- **Trang web trực tuyến:** https://loduckien7-lang.github.io/ALK/
+
+## Hướng dẫn chạy cục bộ
+
+Vì dự án sử dụng ES Modules (`<script type="module">`) và `fetch()`, cần mở qua máy chủ HTTP cục bộ thay vì mở trực tiếp bằng `file://`:
+
+- **Cách 1 (VS Code Live Server):** Cài tiện ích **Live Server**, nhấp chuột phải vào `index.html` và chọn **Open with Live Server**.
+- **Cách 2 (Python HTTP Server):** Chạy lệnh sau tại thư mục gốc dự án rồi truy cập `http://localhost:5500/`:
+  ```bash
+  python -m http.server 5500
+  ```
 
 ## Cấu trúc 9 trang HTML
 

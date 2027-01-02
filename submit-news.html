@@ -94,11 +94,25 @@
       </nav>
     </header>
 
-    <main class="container py-4 flex-grow-1">
-      <h1 id="formHeading" class="tv3-page-title">Đóng góp tin / link hay</h1>
-      <p class="tv3-page-subtitle">
-        Chia sẻ bài viết công nghệ mới hoặc chỉnh sửa tin đã đăng của bạn.
-      </p>
+    <main>
+      <section class="tp-hero tp-hero--compact" aria-labelledby="formHeading">
+        <div class="container">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
+            <div>
+              <span class="tp-hero-eyebrow">Đóng góp cộng đồng</span>
+              <h1 id="formHeading" class="tp-hero-title">Đóng góp tin / link hay</h1>
+              <p class="tp-hero-subtitle mb-0">
+                Chia sẻ bài viết công nghệ mới hoặc chỉnh sửa tin đã đăng của bạn.
+              </p>
+            </div>
+            <a href="reading-history.html" class="btn btn-tp-outline-light flex-shrink-0">
+              Quản lý tin đã đăng
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="container py-4">
 
       <section class="tv3-card" style="max-width: 720px">
         <form id="submitForm" novalidate>
@@ -170,6 +184,7 @@
           <p id="formStatus" class="tv3-status-msg" aria-live="polite"></p>
         </form>
       </section>
+      </div>
     </main>
 
     <footer class="tp-footer">
