@@ -3,33 +3,244 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chi tiết bài báo - Bản tin công nghệ &amp; Tin tức tổng hợp</title>
+  <title>Chi tiết bài báo - TechPulse</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
   <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/tv2-news.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <h1>Bản tin công nghệ &amp; Tin tức tổng hợp</h1>
-      <nav aria-label="Điều hướng chính">
-        <a href="index.html">Trang chủ</a>
-        <a href="category.html">Chuyên mục</a>
-        <a href="bookmarks.html">Đã lưu</a>
-        <a href="reading-history.html">Lịch sử đọc</a>
-        <a href="submit-news.html">Đóng góp tin</a>
-        <a href="profile.html">Hồ sơ</a>
-      </nav>
-    </div>
+  <!-- Header & Thanh điều hướng dùng chung đồng bộ TechPulse (TV1) -->
+  <header class="tp-header">
+    <nav class="navbar navbar-expand-lg navbar-dark tp-navbar" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="tp-brand" href="index.html">
+          <span class="tp-brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <span>Tech<span class="tp-brand-accent">Pulse</span></span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Mở menu điều hướng"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link tp-nav-link" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link tp-nav-link active" aria-current="page" href="category.html">Chuyên mục</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link tp-nav-link" href="bookmarks.html">Đã lưu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link tp-nav-link" href="reading-history.html">Lịch sử đọc</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link tp-nav-link" href="submit-news.html">Đóng góp tin</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link tp-nav-link" href="profile.html">Hồ sơ</a>
+            </li>
+          </ul>
+
+          <div id="navbar-auth-area" class="tp-auth-area">
+            <a href="login.html" class="btn btn-tp-outline-light btn-sm">Đăng nhập</a>
+            <a href="register.html" class="btn btn-tp-primary btn-sm">Đăng ký</a>
+          </div>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main class="container">
-    <h2>Chi tiết bài báo &amp; Bình luận</h2>
-    <p>Khung trang Chi tiết bài báo (Thành viên 2 phụ trách).</p>
+  <main>
+    <div class="container tv2-main-content">
+      <a href="category.html" class="back-link">&larr; Quay lại danh sách chuyên mục</a>
+
+      <!-- Trạng thái Đang tải bài viết -->
+      <section id="articleLoading" class="state-box" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3>Đang tải nội dung bài báo...</h3>
+        <p>Hệ thống đang lấy dữ liệu chi tiết cho bài viết bạn chọn.</p>
+      </section>
+
+      <!-- Trạng thái Lỗi / Không tìm thấy bài viết -->
+      <section id="articleError" class="state-box state-box--error hidden" role="alert">
+        <h3>Không tìm thấy bài viết</h3>
+        <p id="articleErrorMessage">
+          Bài viết không tồn tại hoặc đường dẫn không hợp lệ.
+        </p>
+        <a href="category.html" class="btn btn-tp-primary">Quay lại Chuyên mục</a>
+      </section>
+
+      <!-- Nội dung chi tiết bài viết -->
+      <article id="articleContent" class="article-detail hidden">
+        <div class="article-detail-meta">
+          <span id="articleCategory" class="category-badge"></span>
+          <span id="articleAuthor"></span>
+          <time id="articleDate"></time>
+          <span id="articleSource"></span>
+        </div>
+
+        <h1 id="articleTitle" class="article-detail-title"></h1>
+
+        <div class="article-detail-actions">
+          <button type="button" id="bookmarkToggleBtn" class="btn btn-tp-outline">
+            Lưu bài viết
+          </button>
+          <a
+            id="sourceLinkTop"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-tp-primary"
+          >
+            Đọc bài gốc &nearr;
+          </a>
+        </div>
+
+        <div class="article-hero-wrap">
+          <img id="articleImage" src="" alt="" loading="lazy">
+        </div>
+
+        <p id="articleSummary" class="article-lead"></p>
+        <div id="articleBody" class="article-body"></div>
+
+        <div id="articleSourceBox" class="article-source-box">
+          <span>Xem đầy đủ bài viết và tài nguyên đính kèm tại nguồn xuất bản gốc.</span>
+          <a
+            id="sourceLinkBottom"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-tp-outline"
+          >
+            Đọc bài gốc &nearr;
+          </a>
+        </div>
+      </article>
+
+      <!-- Khu vực bình luận -->
+      <section id="commentsSection" class="comments-section hidden" aria-label="Khu vực bình luận">
+        <div class="comments-header">
+          <h2>Bình luận (<span id="commentsCount">0</span>)</h2>
+        </div>
+
+        <!-- Thông báo yêu cầu đăng nhập khi là khách -->
+        <div id="commentLoginPrompt" class="comment-login-prompt">
+          <span>Vui lòng đăng nhập để chia sẻ bình luận về bài viết này.</span>
+          <div class="d-flex gap-2">
+            <a href="login.html" class="btn btn-tp-primary btn-sm">Đăng nhập</a>
+            <a href="register.html" class="btn btn-tp-outline btn-sm">Đăng ký</a>
+          </div>
+        </div>
+
+        <!-- Biểu mẫu gửi bình luận cho người dùng đã đăng nhập -->
+        <form id="commentForm" class="comment-form hidden">
+          <p id="commentUserInfo" class="comment-user-info mb-0"></p>
+          <label for="commentInput" class="visually-hidden">Nội dung bình luận</label>
+          <textarea
+            id="commentInput"
+            class="comment-textarea"
+            placeholder="Nhập bình luận của bạn về bài viết..."
+            maxlength="1000"
+            required
+          ></textarea>
+          <div class="comment-form-footer">
+            <span id="commentFeedback" class="sync-status" aria-live="polite"></span>
+            <button type="submit" id="commentSubmitBtn" class="btn btn-tp-primary">
+              Gửi bình luận
+            </button>
+          </div>
+        </form>
+
+        <!-- Trạng thái bình luận -->
+        <div id="commentsLoading" class="state-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="mb-0">Đang tải bình luận...</p>
+        </div>
+
+        <div id="commentsError" class="status-banner status-banner--error hidden" role="alert">
+          Không thể tải danh sách bình luận. Vui lòng thử lại sau.
+        </div>
+
+        <p id="commentsEmpty" class="sync-status hidden mb-0">
+          Chưa có bình luận nào. Hãy là người đầu tiên nêu ý kiến!
+        </p>
+
+        <ul id="commentsList" class="comments-list hidden"></ul>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Footer dùng chung đồng bộ TechPulse (TV1) -->
+  <footer class="tp-footer">
     <div class="container">
-      <p>&copy; 2026 Nhóm 3 - Bản tin công nghệ &amp; Tin tức tổng hợp.</p>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-5">
+          <a class="tp-brand mb-2" href="index.html">
+            <span class="tp-brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </span>
+            <span>Tech<span class="tp-brand-accent">Pulse</span></span>
+          </a>
+          <p class="tp-footer-desc">
+            Bản tin Công nghệ &amp; Tin tức Tổng hợp — Bài tập lớn môn Lập trình ứng dụng Web cơ bản (Nhóm 3).
+          </p>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-3">
+          <h3 class="tp-footer-heading">Khám phá</h3>
+          <ul class="tp-footer-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="category.html">Chuyên mục &amp; Tìm kiếm</a></li>
+            <li><a href="submit-news.html">Đóng góp tin hay</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-4">
+          <h3 class="tp-footer-heading">Tài khoản</h3>
+          <ul class="tp-footer-links">
+            <li><a href="bookmarks.html">Bài viết đã lưu</a></li>
+            <li><a href="reading-history.html">Lịch sử đọc</a></li>
+            <li><a href="profile.html">Hồ sơ cá nhân</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tp-footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span>&copy; 2026 TechPulse. Bản quyền thuộc Nhóm 3 - LTUDWCB.</span>
+        <span>HTML5 &bull; CSS3 &bull; Bootstrap 5 &bull; Firebase</span>
+      </div>
     </div>
   </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script type="module" src="js/article-detail.js"></script>
 </body>
 </html>
